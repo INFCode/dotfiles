@@ -43,6 +43,13 @@ actions:
     _create_nvim_config: |
       sh -c 'if [ ! -e "$1" ]; then mkdir -p "$(dirname "$1")"; cp "$(dirname "$2")/templates/nvim/config.lua" "$1"; chmod 0644 "$1"; fi' sh "$HOME/.config/nvim/lua/config.lua" "{{@@ _dotdrop_cfgpath @@}}"
 
+    # Git itself writes ~/.gitconfig (e.g. `git config --global ...`), so
+    # dotdrop must not own that file. The script renders it from
+    # templates/gitconfig when missing, otherwise merges the managed keys
+    # through git; local settings and [url] insteadOf rewrites are preserved.
+    _configure_git: |
+      sh -c 'sh "$(dirname "$1")/scripts/apply-git-config.sh" "$2" "$3" "$4"' sh "{{@@ _dotdrop_cfgpath @@}}" "{{@@ editor @@}}" "{{@@ username @@}}" "{{@@ email @@}}"
+
 dotfiles:
   # cargo
   d_cargo:
@@ -154,12 +161,20 @@ profiles:
   default:
     description: all migrated software components
     include:
+      - _git
       - cargo
       - alacritty
       - fish
       - nvim
       - oh-my-posh
       - uv
+
+  # Git config is action-only: Git itself writes ~/.gitconfig, so dotdrop
+  # merges the managed keys with `git config --global` instead of owning it.
+  _git:
+    description: managed git config keys (action only)
+    actions:
+      - _configure_git
 
   # Software components: one profile per application.
   cargo:

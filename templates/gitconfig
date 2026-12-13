@@ -1,0 +1,19 @@
+[alias]
+    cmt = commit -m
+    cmtamne = commit --amend --no-edit
+    co = checkout
+    pushfl = push --force-with-lease
+    st = status
+
+[core]
+    editor = @EDITOR@
+
+[pull]
+    ff = only
+
+[push]
+    autoSetupRemote = true
+
+[user]
+    email = @EMAIL@
+    name = @USERNAME@
