@@ -3,9 +3,9 @@
 # Organization: one profile per software component (cargo, fish, nvim, ...),
 # and composition profiles that combine components with `include`.
 #
-# This branch only contains dotfiles that need no templating (template: false).
-# chezmoi templates (*.tmpl), per-host conditionals and scripts are
-# intentionally left out for now (see the migration TODO).
+# This branch contains static dotfiles plus the fish 01_env.fish template
+# (editor variable). chezmoi templates (*.tmpl), per-host conditionals and
+# scripts are intentionally left out for now (see the migration TODO).
 #
 # Machine-local files that must not be overwritten on install are not listed
 # here; they are seeded from templates/ by the nvim component action and are
@@ -24,6 +24,17 @@ config:
   backup: true
   create: true
   dotpath: dotfiles
+  import_variables:
+    - uservariables.yaml:optional
+
+variables:
+  # default editor; the nvim component profile overrides this to nvim
+  editor: nano
+
+uservariables:
+  # prompted once, then stored in uservariables.yaml (gitignored)
+  username: "username"
+  email: "email"
 
 actions:
   pre:
@@ -67,6 +78,11 @@ dotfiles:
     src: config/fish/conf.d/00_init.fish
     dst: ~/.config/fish/conf.d/00_init.fish
     template: false
+
+  f_fish_conf_01_env:
+    src: config/fish/conf.d/01_env.fish
+    dst: ~/.config/fish/conf.d/01_env.fish
+    template: true
 
   f_fish_conf_01_mirror:
     src: config/fish/conf.d/01_mirror.fish
@@ -163,12 +179,15 @@ profiles:
       - f_fish_gitignore
       - f_fish_plugins
       - f_fish_conf_00_init
+      - f_fish_conf_01_env
       - f_fish_conf_01_mirror
       - f_fish_conf_02_load_fisher
       - d_fish_functions
 
   nvim:
     description: neovim
+    variables:
+      editor: nvim
     actions:
       - _create_nvim_config
     dotfiles:
