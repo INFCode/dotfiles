@@ -1,12 +1,15 @@
 # dotdrop configuration
 #
+# Organization: one profile per software component (cargo, fish, nvim, ...),
+# and composition profiles that combine components with `include`.
+#
 # This branch only contains dotfiles that need no templating (template: false).
 # chezmoi templates (*.tmpl), per-host conditionals and scripts are
 # intentionally left out for now (see the migration TODO).
 #
 # Machine-local files that must not be overwritten on install are not listed
-# here; they are seeded from templates/ by the profile pre-action below and
-# are only created when missing.
+# here; they are seeded from templates/ by the nvim component action and are
+# only created when missing.
 #
 # dotdrop defaults -p to the hostname, but this config defines the "default"
 # profile, so pass -p default (or export DOTDROP_PROFILE=default).
@@ -15,6 +18,7 @@
 #   dotdrop -c config.yaml -p default compare    # preview differences
 #   dotdrop -c config.yaml -p default install -d # dry run
 #   dotdrop -c config.yaml -p default install    # deploy
+#   dotdrop -c config.yaml -p nvim install       # one component only
 
 config:
   backup: true
@@ -29,6 +33,7 @@ actions:
       sh -c 'if [ ! -e "$1" ]; then mkdir -p "$(dirname "$1")"; cp "$(dirname "$2")/templates/nvim/config.lua" "$1"; chmod 0644 "$1"; fi' sh "$HOME/.config/nvim/lua/config.lua" "{{@@ _dotdrop_cfgpath @@}}"
 
 dotfiles:
+  # cargo
   d_cargo:
     src: cargo
     dst: ~/.cargo
@@ -36,11 +41,13 @@ dotfiles:
     # ~/.cargo contains registry/git caches; never sync them back on update
     ignore_missing_in_dotdrop: true
 
+  # alacritty
   f_alacritty:
     src: config/alacritty/alacritty.toml
     dst: ~/.config/alacritty/alacritty.toml
     template: false
 
+  # fish
   f_fish_config:
     src: config/fish/config.fish
     dst: ~/.config/fish/config.fish
@@ -78,6 +85,7 @@ dotfiles:
     # may contain locally created functions not managed by dotdrop
     ignore_missing_in_dotdrop: true
 
+  # nvim
   f_nvim_init:
     src: config/nvim/init.lua
     dst: ~/.config/nvim/init.lua
@@ -108,20 +116,70 @@ dotfiles:
     dst: ~/.config/nvim/lua/plugins
     template: false
 
+  # oh-my-posh
   f_oh_my_posh_quick_term:
     src: config/oh-my-posh/quick-term.omp.json
     dst: ~/.config/oh-my-posh/quick-term.omp.json
     template: false
 
+  # uv
   f_uv_config:
     src: config/uv/uv.toml
     dst: ~/.config/uv/uv.toml
     template: false
 
 profiles:
+  # Composition profiles: pick the software components needed on a machine.
   default:
-    description: all migrated pure (non-templated) dotfiles
+    description: all migrated software components
+    include:
+      - cargo
+      - alacritty
+      - fish
+      - nvim
+      - oh-my-posh
+      - uv
+
+  # Software components: one profile per application.
+  cargo:
+    description: cargo
+    dotfiles:
+      - d_cargo
+
+  alacritty:
+    description: alacritty
+    dotfiles:
+      - f_alacritty
+
+  fish:
+    description: fish shell
+    dotfiles:
+      - f_fish_config
+      - f_fish_gitignore
+      - f_fish_plugins
+      - f_fish_conf_00_init
+      - f_fish_conf_01_mirror
+      - f_fish_conf_02_load_fisher
+      - d_fish_functions
+
+  nvim:
+    description: neovim
     actions:
       - _create_nvim_config
     dotfiles:
-      - ALL
+      - f_nvim_init
+      - f_nvim_helpers
+      - f_nvim_dependencies
+      - d_nvim_after
+      - d_nvim_core
+      - d_nvim_plugins
+
+  oh-my-posh:
+    description: oh-my-posh prompt theme
+    dotfiles:
+      - f_oh_my_posh_quick_term
+
+  uv:
+    description: uv
+    dotfiles:
+      - f_uv_config
