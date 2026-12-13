@@ -1,0 +1,127 @@
+# dotdrop configuration
+#
+# This branch only contains dotfiles that need no templating (template: false).
+# chezmoi templates (*.tmpl), per-host conditionals and scripts are
+# intentionally left out for now (see the migration TODO).
+#
+# Machine-local files that must not be overwritten on install are not listed
+# here; they are seeded from templates/ by the profile pre-action below and
+# are only created when missing.
+#
+# dotdrop defaults -p to the hostname, but this config defines the "default"
+# profile, so pass -p default (or export DOTDROP_PROFILE=default).
+#
+# Usage:
+#   dotdrop -c config.yaml -p default compare    # preview differences
+#   dotdrop -c config.yaml -p default install -d # dry run
+#   dotdrop -c config.yaml -p default install    # deploy
+
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles
+
+actions:
+  pre:
+    # Seed the machine-local nvim config from templates/ on the first install.
+    # If the destination already exists, leave it completely untouched.
+    _create_nvim_config: |
+      sh -c 'if [ ! -e "$1" ]; then mkdir -p "$(dirname "$1")"; cp "$(dirname "$2")/templates/nvim/config.lua" "$1"; chmod 0644 "$1"; fi' sh "$HOME/.config/nvim/lua/config.lua" "{{@@ _dotdrop_cfgpath @@}}"
+
+dotfiles:
+  d_cargo:
+    src: cargo
+    dst: ~/.cargo
+    template: false
+    # ~/.cargo contains registry/git caches; never sync them back on update
+    ignore_missing_in_dotdrop: true
+
+  f_alacritty:
+    src: config/alacritty/alacritty.toml
+    dst: ~/.config/alacritty/alacritty.toml
+    template: false
+
+  f_fish_config:
+    src: config/fish/config.fish
+    dst: ~/.config/fish/config.fish
+    template: false
+
+  f_fish_gitignore:
+    src: config/fish/.gitignore
+    dst: ~/.config/fish/.gitignore
+    template: false
+
+  f_fish_plugins:
+    src: config/fish/fish_plugins
+    dst: ~/.config/fish/fish_plugins
+    template: false
+
+  f_fish_conf_00_init:
+    src: config/fish/conf.d/00_init.fish
+    dst: ~/.config/fish/conf.d/00_init.fish
+    template: false
+
+  f_fish_conf_01_mirror:
+    src: config/fish/conf.d/01_mirror.fish
+    dst: ~/.config/fish/conf.d/01_mirror.fish
+    template: false
+
+  f_fish_conf_02_load_fisher:
+    src: config/fish/conf.d/02_load_fisher.fish
+    dst: ~/.config/fish/conf.d/02_load_fisher.fish
+    template: false
+
+  d_fish_functions:
+    src: config/fish/functions
+    dst: ~/.config/fish/functions
+    template: false
+    # may contain locally created functions not managed by dotdrop
+    ignore_missing_in_dotdrop: true
+
+  f_nvim_init:
+    src: config/nvim/init.lua
+    dst: ~/.config/nvim/init.lua
+    template: false
+
+  f_nvim_helpers:
+    src: config/nvim/lua/helpers.lua
+    dst: ~/.config/nvim/lua/helpers.lua
+    template: false
+
+  f_nvim_dependencies:
+    src: config/nvim/dependencies.md
+    dst: ~/.config/nvim/dependencies.md
+    template: false
+
+  d_nvim_after:
+    src: config/nvim/after
+    dst: ~/.config/nvim/after
+    template: false
+
+  d_nvim_core:
+    src: config/nvim/lua/core
+    dst: ~/.config/nvim/lua/core
+    template: false
+
+  d_nvim_plugins:
+    src: config/nvim/lua/plugins
+    dst: ~/.config/nvim/lua/plugins
+    template: false
+
+  f_oh_my_posh_quick_term:
+    src: config/oh-my-posh/quick-term.omp.json
+    dst: ~/.config/oh-my-posh/quick-term.omp.json
+    template: false
+
+  f_uv_config:
+    src: config/uv/uv.toml
+    dst: ~/.config/uv/uv.toml
+    template: false
+
+profiles:
+  default:
+    description: all migrated pure (non-templated) dotfiles
+    actions:
+      - _create_nvim_config
+    dotfiles:
+      - ALL
