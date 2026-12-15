@@ -17,11 +17,11 @@
 # Usage:
 #   dotdrop -c config.yaml -p default compare    # preview differences
 #   dotdrop -c config.yaml -p default install -d # dry run
-#   dotdrop -c config.yaml -p default install    # deploy
-#   dotdrop -c config.yaml -p nvim install       # one component only
+#   dotdrop -c config.yaml -p default install -f # deploy without prompts
+#   dotdrop -c config.yaml -p nvim install -f    # one component only
 
 config:
-  backup: true
+  backup: false
   create: true
   dotpath: dotfiles
   import_variables:
