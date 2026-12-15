@@ -36,7 +36,7 @@ plugin.now(function()
             local min_width = 30
             local max_width = 60
             local target_width = math.min(math.max(math.floor(vim.o.columns * 0.2), min_width), max_width)
-            vim.api.nvim_win_set_width(args.winid, target_width)
+            vim.api.nvim_win_resize(args.winid, target_width, -1)
           end
         end,
       },

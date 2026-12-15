@@ -7,7 +7,7 @@ local setup_hook = function()
     callback = function(args)
       local bufnr = args.buf
       local map = function(mode, lhs, rhs, desc)
-        vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+        vim.keymap.set(mode, lhs, rhs, { buf = bufnr, desc = desc })
       end
 
       map("n", "gd", vim.lsp.buf.definition, "Go to definition")
