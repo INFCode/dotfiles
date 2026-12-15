@@ -3,10 +3,10 @@ local plugin = Custom.plugin
 local setup_capabilities = function()
   local blink = require("blink.cmp")
   local capabilities = blink.get_lsp_capabilities()
-  vim.lsp.config("*", { capabiliteis = capabilities })
+  vim.lsp.config("*", { capabilities = capabilities })
 end
 
-plugin.later(function()
+plugin.now_if_args(function()
   plugin.add({
     source = "saghen/blink.cmp",
     depends = { 'Kaiser-Yang/blink-cmp-avante' },
