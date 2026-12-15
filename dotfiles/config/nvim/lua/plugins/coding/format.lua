@@ -17,7 +17,7 @@ end
 
 function M.setup(formatters_by_ft)
   plugin.later(function()
-    plugin.add("stevearc/conform.nvim")
+    plugin.add('https://github.com/stevearc/conform.nvim')
     configure_conform(formatters_by_ft)
   end)
 end

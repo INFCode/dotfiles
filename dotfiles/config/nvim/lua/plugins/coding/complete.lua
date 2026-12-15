@@ -7,10 +7,10 @@ local setup_capabilities = function()
 end
 
 plugin.now_if_args(function()
+  plugin.add('https://github.com/Kaiser-Yang/blink-cmp-avante')
   plugin.add({
-    source = "saghen/blink.cmp",
-    depends = { 'Kaiser-Yang/blink-cmp-avante' },
-    checkout = "v1.8.0",
+    src = 'https://github.com/Saghen/blink.cmp',
+    version = 'v1.8.0',
   })
 
   require("blink.cmp").setup({

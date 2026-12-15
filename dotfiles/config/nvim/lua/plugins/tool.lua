@@ -2,13 +2,11 @@
 local plugin = Custom.plugin
 
 plugin.now(function()
+  plugin.add('https://github.com/nvim-lua/plenary.nvim')
+  plugin.add('https://github.com/MunifTanjim/nui.nvim')
   plugin.add({
-    source = 'nvim-neo-tree/neo-tree.nvim',
-    checkout = 'v3.x',
-    depends = {
-      "nvim-lua/plenary.nvim",
-      "MunifTanjim/nui.nvim",
-    }
+    src = 'https://github.com/nvim-neo-tree/neo-tree.nvim',
+    version = 'v3.x',
   })
 
   require("neo-tree").setup({
@@ -46,13 +44,13 @@ plugin.now(function()
 end)
 
 plugin.later(function()
-  plugin.add("nvim-mini/mini.pick")
+  plugin.add('https://github.com/nvim-mini/mini.pick')
   require("mini.pick").setup()
 end)
 
 -- TODO: Organize keymaps with MiniMax's "two key Leader mappings" approach and add more clue
 plugin.later(function()
-  plugin.add("nvim-mini/mini.clue")
+  plugin.add('https://github.com/nvim-mini/mini.clue')
   local miniclue = require('mini.clue')
   miniclue.setup({
     -- Define which clues to show. By default shows only clues for custom mappings

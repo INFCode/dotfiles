@@ -8,7 +8,7 @@ end
 
 function M.setup(linters_by_ft)
   plugin.later(function()
-    plugin.add("mfussenegger/nvim-lint")
+    plugin.add('https://github.com/mfussenegger/nvim-lint')
     configure_lint(linters_by_ft)
   end)
 end

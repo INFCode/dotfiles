@@ -111,13 +111,9 @@ local register_autocmd = function(filetypes)
 end
 
 plugin.now_if_args(function()
-  plugin.add({
-    source = 'nvim-treesitter/nvim-treesitter',
-    -- Update tree-sitter parser after plugin is updated
-    hooks = { post_checkout = function() vim.cmd('TSUpdate') end },
-  })
-  plugin.add('nvim-treesitter/nvim-treesitter-textobjects')
-  plugin.add('nvim-treesitter/nvim-treesitter-context')
+  plugin.add('https://github.com/nvim-treesitter/nvim-treesitter')
+  plugin.add('https://github.com/nvim-treesitter/nvim-treesitter-textobjects')
+  plugin.add('https://github.com/nvim-treesitter/nvim-treesitter-context')
 
   local languages = Custom.config.languages
   install_missing_parsers(languages)
@@ -146,6 +142,6 @@ local setup_mini_ai = function()
 end
 
 plugin.later(function()
-  plugin.add({ source = 'echasnovski/mini.ai' })
+  plugin.add('https://github.com/nvim-mini/mini.ai')
   setup_mini_ai()
 end)

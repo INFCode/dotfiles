@@ -124,6 +124,11 @@ dotfiles:
     dst: ~/.config/nvim/lua/metadata.lua
     template: false
 
+  f_nvim_pack_lock:
+    src: config/nvim/nvim-pack-lock.json
+    dst: ~/.config/nvim/nvim-pack-lock.json
+    template: false
+
   f_nvim_dependencies:
     src: config/nvim/dependencies.md
     dst: ~/.config/nvim/dependencies.md
@@ -209,6 +214,7 @@ profiles:
       - f_nvim_init
       - f_nvim_helpers
       - f_nvim_metadata
+      - f_nvim_pack_lock
       - f_nvim_dependencies
       - d_nvim_after
       - d_nvim_core

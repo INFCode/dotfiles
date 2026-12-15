@@ -28,7 +28,7 @@ end
 
 function M.setup(ls_by_ft)
   plugin.now_if_args(function()
-    plugin.add("neovim/nvim-lspconfig")
+    plugin.add('https://github.com/neovim/nvim-lspconfig')
     setup_hook()
     enable_servers(ls_by_ft)
   end)
