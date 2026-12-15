@@ -18,6 +18,7 @@ opt.softtabstop = 4  -- Number of spaces that a tab counts for while performing 
 opt.shiftwidth = 4   -- The number of spaces inserted for each indentation (default: 8)
 opt.expandtab = true -- Convert tabs to spaces (default: false)
 opt.undofile = true  -- Save undo history (default: false)
+opt.updatetime = 200 -- Faster CursorHold; needed by some LSP/diagnostic features (MiniMax 0.13 also sets this)
 
 -- cursor movement
 opt.scrolloff = 5 -- Minimal number of screen columns either side of cursor if wrap is `false` (default: 0)
