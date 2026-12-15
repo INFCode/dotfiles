@@ -50,11 +50,6 @@ plugin.later(function()
   require("mini.pick").setup()
 end)
 
-plugin.later(function()
-  plugin.add("nvim-mini/mini.pick")
-  require("mini.pick").setup()
-end)
-
 -- TODO: Organize keymaps with MiniMax's "two key Leader mappings" approach and add more clue
 plugin.later(function()
   plugin.add("nvim-mini/mini.clue")
