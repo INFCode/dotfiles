@@ -70,7 +70,7 @@
       "src": "https://github.com/loctvl842/monokai-pro.nvim"
     },
     "neo-tree.nvim": {
-      "rev": "9d6826582a3e8c84787bd7355df22a2812a1ad59",
+      "rev": "1a14083046d96e88e361d1da00761c40d45012f3",
       "src": "https://github.com/nvim-neo-tree/neo-tree.nvim",
       "version": "'v3.x'"
     },
